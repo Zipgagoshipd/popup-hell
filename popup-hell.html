@@ -119,6 +119,10 @@ ul{list-style:none}
 .tline i{font-style:normal;transition:background-color .2s}
 .tline i.r{background:#fff06a}
 .ph{height:150px;margin:14px 0;border:1px solid #e3e3e3;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:12px}
+/* 본문 사진: PHOTOS[id].src가 있으면 사진으로 채운다 */
+.ph.img{display:block;height:auto;position:relative;overflow:hidden;background:#e9e9e9!important;border-color:#ddd}
+.ph.img img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;pointer-events:none}
+.ph-n{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:2px}
 .cmts{margin-top:20px;border-top:2px solid #333}
 .cmt{padding:9px 2px;border-bottom:1px solid #eee;font-size:13px;color:#444;line-height:1.5}
 .cmt b{font-size:12px;color:#222;margin-right:6px}
@@ -658,6 +662,23 @@ const Sfx = {
   boss() { this.t(110, .45, 'sawtooth', .05, 0, 70); this.t(98, .5, 'square', .025, .22, 60); }
 };
 
+/* ================= 본문 사진 =================
+   src가 비어 있으면 지금처럼 글자만 있는 빈 사진 자리, 채우면 사진이 들어간다.
+   src는 data URI(data:image/webp;base64,…)로 넣어서 한 파일·더블클릭 실행을 유지한다.
+   cap: 빈 자리에 보이는 글자이자 사진의 대체 글 / n: 사진 오른쪽 아래 번호 */
+const PHOTOS = {
+  kimchi: { cap: '[사진] 김치 클로즈업 (1/37)', n: '1/37', src: '' },
+  rice: { cap: '[사진] 완성된 볶음밥 (37/37)', n: '37/37', src: '' },
+  sky: { cap: '기상청 앞에서 하늘을 올려다보는 시민 (자료사진)', n: '', src: '' },
+  model: { cap: '[상세 이미지 1/48] 냄비를 든 모델의 미소', n: '1/48', src: '' }
+};
+function photo(id) {
+  const p = PHOTOS[id];
+  if (!p) return '';
+  if (!p.src) return `<div class="ph">${esc(p.cap)}</div>`;
+  return `<div class="ph img"><img src="${p.src}" alt="${esc(p.cap)}" draggable="false">${p.n ? `<span class="ph-n">${esc(p.n)}</span>` : ''}</div>`;
+}
+
 /* ================= 스테이지(사이트) 데이터 =================
    새 스테이지는 이 배열에 객체 하나를 추가하면 된다.
    pool: 팝업 종류별 등장 가중치 / spawn: 첫 등장(ms), 간격 범위(ms), 동시 허용 수, 동시 등장 확률
@@ -691,9 +712,9 @@ const SITES = [
 <p>그 말씀을 이해하는 데 31년이 걸렸고, 이해한 지금도 잘 모르겠습니다. 사실 할머니는 볶음밥을 별로 안 좋아하셨어요. 그래도 비법은 비법입니다.</p>
 <p class="target"><span class="tline" id="tline"></span></p>
 <p>참 쉽죠? 다음 글에서는 이 볶음밥에 어울리는 물 고르는 법을 다뤄 보겠습니다. 물도 레시피입니다.</p>
-<div class="ph">[사진] 김치 클로즈업 (1/37)</div>
+${photo('kimchi')}
 <p>재료 이야기 전에 제가 쓰는 프라이팬 이야기를 잠깐 하자면, 이 팬은 2019년 겨울 어느 시장에서 만난 아주머니께서…</p>
-<div class="ph">[사진] 완성된 볶음밥 (37/37)</div>
+${photo('rice')}
 <div class="react"><span><b>♥</b> 공감 1,203</span><span>댓글 88</span><span>공유</span></div>
 </div>
 <div class="cmts">
@@ -734,7 +755,7 @@ const SITES = [
 <div class="body">
 <p>본지가 단독 입수한 자료에 따르면, 기상청은 26일 오전 내일 날씨에 대한 공식 입장을 내놓은 것으로 확인됐다. 업계 관계자는 "이런 발표는 매일 있지만 오늘은 특히 그렇다"고 말했다.</p>
 <p class="target"><span class="tline" id="tline"></span></p>
-<div class="ph">기상청 앞에서 하늘을 올려다보는 시민 (자료사진)</div>
+${photo('sky')}
 <p class="cap">▲ 기사 내용과 관련 없는 하늘 사진. 사진=속보일보 DB</p>
 <p>이 같은 소식이 알려지자 온라인 커뮤니티에서는 "우산을 챙겨야 하나"라는 반응이 이어졌다. 본지는 우산 업계의 반응을 후속 보도할 예정이다.</p>
 <p>한발늦 기자 · 속보일보 사회부</p>
@@ -780,7 +801,7 @@ const SITES = [
 <div class="body">
 <p>주부 9단, 자취 10년 차, 캠핑 마니아가 모두 인정한 바로 그 냄비! 끓이고, 찌고, 볶고, 튀기고, 가끔은 위로까지 해 드립니다.</p>
 <p class="target"><span class="tline" id="tline"></span></p>
-<div class="ph">[상세 이미지 1/48] 냄비를 든 모델의 미소</div>
+${photo('model')}
 </div></div>
 <div class="side">
 <div class="box"><h4>함께 본 상품</h4><ul><li>만능냄비 전용 뚜껑 (별매)</li><li>만능냄비 전용 손잡이 (별매)</li><li>만능냄비 전용 전원선 (별매)</li></ul></div>
