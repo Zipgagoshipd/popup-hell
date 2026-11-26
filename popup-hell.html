@@ -38,7 +38,7 @@ ul{list-style:none}
 #navbar{height:38px;flex:none;display:flex;align-items:center;gap:1px;padding:0 6px;background:#fff;border-bottom:1px solid #cfd3d8;position:relative}
 .nb{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#5f6368;flex:none}
 .nb svg{width:16px;height:16px;stroke:#5f6368;fill:none;stroke-width:2}
-#omni{flex:1;min-width:0;height:28px;background:#f0f2f4;border:1px solid #dcdfe3;border-radius:4px;display:flex;align-items:center;padding:0 9px;gap:7px;font-size:13px;margin:0 4px}
+#omni{flex:1;min-width:0;height:28px;background:#f0f2f4;border:1px solid #dcdfe3;border-radius:4px;display:flex;align-items:center;padding:0 9px;gap:7px;font-size:13px;margin:0 4px;position:relative}
 .lock{width:10px;height:8px;border:1.6px solid #5f6368;border-radius:1px;position:relative;flex:none;margin-top:4px}
 .lock::before{content:"";position:absolute;left:1px;top:-6px;width:4px;height:5px;border:1.6px solid #5f6368;border-bottom:0;border-radius:3px 3px 0 0}
 #url{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#70757a}
@@ -56,11 +56,25 @@ ul{list-style:none}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:99999;overflow:hidden}
 #toasts{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;z-index:90000;pointer-events:none;width:min(280px,calc(100% - 16px))}
 #toasts>*{pointer-events:auto}
-#notice{position:absolute;top:6px;right:8px;z-index:99998;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.nt{background:#fff;border:1px solid #b9bec4;box-shadow:0 2px 6px rgba(0,0,0,.2);padding:6px 10px;font-size:12px;color:#333;animation:ntIn .2s ease-out}
-.nt b{color:#111;margin-left:4px}
-.nt.ach{border-left:3px solid #b8860b}
+/* 도감·업적 알림: 주소창 안에 잠깐 뜨는 칩 (팝업을 가리지 않음) */
+#notice{position:absolute;left:24px;right:3px;top:2px;bottom:2px;pointer-events:none;display:flex;align-items:center;overflow:hidden}
+.nt{display:flex;align-items:center;gap:6px;max-width:100%;height:100%;padding:0 8px;background:#fff;border:1px solid #c9cdd2;border-radius:3px;font-size:12px;color:#777;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.12);animation:ntIn .2s ease-out}
+.nt b{color:#111;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nt.ach{border-left:3px solid #b8860b;background:#fffbea}
+.nt.out{animation:ppOut .18s ease-in forwards}
 @keyframes ntIn{from{transform:translateY(-6px);opacity:0}}
+/* 일시정지(탭 절전) */
+#sleep{position:absolute;inset:0;z-index:59000;display:none;align-items:center;justify-content:center;background:#f1f3f4;padding:20px 14px;cursor:pointer}
+#app.sleeping #sleep{display:flex}
+#app.sleeping #toasts{visibility:hidden}
+#app.paused #layer>.pp:not(.pp-alert),#app.paused #layer>.pp:not(.pp-alert) *{animation-play-state:paused!important}
+.zz{max-width:340px;text-align:center;color:#5f6368}
+.zz-ic{width:34px;height:34px;margin:0 auto;border-radius:50%;box-shadow:-9px 5px 0 0 #9aa0a6;transform:translateX(5px)}
+.zz h3{font-size:18px;font-weight:400;color:#202124;margin:14px 0 6px}
+.zz p{font-size:13px;line-height:1.6;word-break:keep-all;white-space:pre-line}
+.zz .btn{margin-top:14px}
+.zz small{display:block;margin-top:12px;font-size:11px;color:#9aa0a6}
+.al-dim{position:absolute;inset:0;background:rgba(0,0,0,.22)}
 .fl{position:absolute;font-size:13px;font-weight:700;white-space:nowrap;animation:flUp .9s ease-out forwards;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .fl.m{color:#c62828}
 .fl.p{color:#2e7d32}
@@ -78,6 +92,9 @@ ul{list-style:none}
 .st-pat.hit{animation:shk .25s}
 #stMsg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#666;text-align:right}
 #sndBtn{padding:2px 7px;border:1px solid #b5b5b5;background:#f9f9f9;font-size:11px;flex:none}
+#pzBtn{display:flex;align-items:center;justify-content:center;gap:4px;min-width:32px;height:24px;padding:0 7px;border:1px solid #b5b5b5;background:#f9f9f9;font-size:11px;flex:none}
+#pzBtn i{font-style:normal;font-size:9px;letter-spacing:-1px}
+#app.sleeping #pzBtn{background:#fff3c4;border-color:#c9a227}
 #app:not(.ingame) .st-g{display:none}
 
 /* ---------- 공통 페이지 ---------- */
@@ -394,6 +411,8 @@ ul{list-style:none}
 .cell.on::after{content:"✓";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#2a6fdb;color:#fff;font-size:13px;line-height:20px;text-align:center;font-weight:700}
 .o-e{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1}
 .g4 .o-e{font-size:26px}
+.o-s{position:absolute;inset:10%;display:block}
+.o-s svg{display:block;width:100%;height:100%}
 .o-pole{position:absolute;left:46%;width:8%;top:30%;bottom:0;background:#444}
 .o-tl{position:absolute;left:50%;top:14%;width:24%;height:58%;margin-left:-12%;background:#262626;border:2px solid #111;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:2px 0}
 .o-tl::after{content:"";position:absolute;left:40%;width:20%;top:100%;height:60%;background:#444}
@@ -510,12 +529,18 @@ ul{list-style:none}
  .wrap{padding:10px 12px 40px}
  .tab{flex-basis:160px}
 }
-@media (max-width:520px){
+/* 상태 표시줄은 내용이 많아 따로 좁힌다 (넘치면 소리 버튼이 잘림) */
+@media (max-width:720px){
  #status{gap:8px;padding:0 6px}
  .bar{width:46px}
- #stMsg,.st-cnt,.nb.hs{display:none}
+ #stMsg{display:none}
  #sndBtn{padding:2px 4px}
- #notice{top:auto;bottom:8px;left:8px;right:auto;align-items:flex-start}
+ #pzBtn{margin-left:auto}
+ #pzBtn span{display:none}
+}
+@media (max-width:560px){.st-cnt{display:none}}
+@media (max-width:520px){
+ .nb.hs{display:none}
  .st-stage{max-width:62px;overflow:hidden;text-overflow:ellipsis}
  .pt-menu{grid-template-columns:repeat(2,1fr)}
  .pt-logo b{font-size:32px}
@@ -524,7 +549,7 @@ ul{list-style:none}
  .pd-img{width:100%;height:190px}
  .tab.ad{flex-basis:90px}
 }
-@media (max-width:380px){.st-stage{display:none}}
+@media (max-width:420px){.st-stage{display:none}}
 </style>
 </head>
 <body>
@@ -539,7 +564,7 @@ ul{list-style:none}
    <span class="nb"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></span>
    <span class="nb hs"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></span>
    <span class="nb" id="reload"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3"/></svg></span>
-   <div id="omni"><span class="lock"></span><span id="url"></span><span class="star">☆</span></div>
+   <div id="omni"><span class="lock"></span><span id="url"></span><span class="star">☆</span><div id="notice"></div></div>
    <span class="nb hs"><svg viewBox="0 0 16 16"><path d="M8 3v.5M8 8v.5M8 13v.5" stroke-width="3" stroke-linecap="round"/></svg></span>
    <div id="loadbar"></div>
   </div>
@@ -547,7 +572,8 @@ ul{list-style:none}
    <div id="page"></div>
    <div id="layer"></div>
    <div id="toasts"></div>
-   <div id="notice"></div>
+   <div id="sleep"><div class="zz"><div class="zz-ic"></div><h3>이 탭은 잠들어 있습니다</h3><p>탭이 자는 동안 팝업도 잡니다.
+깨우면 팝업도 같이 일어납니다.</p><button class="btn pri" id="wake">탭 깨우기</button><small>절약한 메모리 412MB · 대부분 팝업 몫이었습니다</small></div></div>
    <div id="fx"></div>
   </div>
   <div id="status">
@@ -556,6 +582,7 @@ ul{list-style:none}
    <div class="st st-g st-pat" id="stPat"><label>인내심</label><div class="bar"><i id="patBar"></i></div><b id="patNum">100</b></div>
    <div class="st st-g st-cnt"><label>닫은 창</label><b id="closedNum">0</b></div>
    <div id="stMsg">완료</div>
+   <button id="pzBtn" class="st-g" aria-label="일시정지"><i>❚❚</i><span>일시정지</span></button>
    <button id="sndBtn">소리 켬</button>
   </div>
  </div>
@@ -846,11 +873,16 @@ const VIDS = [
   { bg: 'linear-gradient(135deg,#6d4c41,#3e2723)', brand: '냥면', a: '고양이도 먹는 라면', b: '(고양이는 먹지 마세요)', c: '냥면 · 사람용', tab: '(광고) 냥면 공식 스토어' },
   { bg: 'linear-gradient(135deg,#546e7a,#263238)', brand: '구름보일러', a: '이번 겨울,', b: '보일러가 당신을 기억합니다', c: '구름보일러 · 원격으로 지켜봅니다', tab: '(광고) 구름보일러' }
 ];
-// 캡차 그림 (이미지 파일 없이 도형·이모지)
+// 캡차 그림 (이미지 파일 없이 도형·인라인 SVG). s: 인라인 SVG(있으면 우선) / e: 이모지(s가 없을 때 대체)
+// 이모지는 기기 글꼴마다 모양이 달라서, 정답이 되는 그림은 SVG로 그려 둔다.
 const CAP_OBJ = {
   tl: { name: '신호등' }, pole: {}, cross: { name: '횡단보도' },
-  bus: { name: '버스', e: '🚌' }, car: { name: '자동차', e: '🚗' }, bike: { name: '자전거', e: '🚲' },
-  tree: { name: '나무', e: '🌳' }, house: { name: '집', e: '🏠' }, none: {}
+  bus: { name: '버스', e: '🚌', s: '<svg viewBox="0 0 40 40"><rect x="3" y="10" width="34" height="20" rx="3" fill="#2f74c0"/><rect x="3" y="24" width="34" height="3" fill="#f2c230"/><g fill="#dcefff"><rect x="6" y="13" width="6" height="7"/><rect x="14" y="13" width="6" height="7"/><rect x="22" y="13" width="6" height="7"/><rect x="30" y="13" width="5" height="10"/></g><g fill="#222"><circle cx="11" cy="31" r="3.6"/><circle cx="29" cy="31" r="3.6"/></g></svg>' },
+  car: { name: '자동차', e: '🚗', s: '<svg viewBox="0 0 40 40"><path d="M4 30v-6l4-2 5-7h12l6 7 5 1.5V30z" fill="#d23b2a"/><path d="M14 17h5v5h-8zM21 17h3.5l4 5H21z" fill="#dcefff"/><g fill="#222"><circle cx="12" cy="30" r="3.6"/><circle cx="29" cy="30" r="3.6"/></g></svg>' },
+  bike: { name: '자전거', e: '🚲', s: '<svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#222" stroke-width="2.4"><circle cx="10" cy="27" r="6.5"/><circle cx="30" cy="27" r="6.5"/></g><path d="M10 27H20L17 15M10 27L17 15M17 16H28L30 27M20 27L28 16M28 16L27 11H31M14 14H20" stroke="#c62828" stroke-width="2.2"/></svg>' },
+  tree: { name: '나무', e: '🌳', s: '<svg viewBox="0 0 40 40"><rect x="18" y="24" width="4" height="11" fill="#6d4c2f"/><circle cx="20" cy="15" r="9" fill="#3f8f3a"/><circle cx="13" cy="21" r="6" fill="#4ea548"/><circle cx="27" cy="21" r="6" fill="#4ea548"/></svg>' },
+  house: { name: '집', e: '🏠', s: '<svg viewBox="0 0 40 40"><path d="M5 19 20 7l15 12z" fill="#b5462f"/><rect x="9" y="18" width="22" height="16" fill="#f3e6cf"/><rect x="17" y="25" width="6" height="9" fill="#7a5233"/><rect x="11" y="21" width="5" height="4" fill="#9fc6e8"/><rect x="25" y="21" width="4" height="4" fill="#9fc6e8"/></svg>' },
+  none: {}
 };
 const CAP_FILL = ['car', 'tree', 'house', 'bus', 'bike', 'cross', 'none', 'none', 'car'];
 // 쿠키 보스의 스위치 17개 (auto: 작은 '거절'로 자동 해제 / re: 한 번 끄면 다시 켜짐)
@@ -962,6 +994,7 @@ function objHTML(t, r) {
   if (t === 'pole') return '<span class="o-pole"></span>';
   if (t === 'cross') return '<span class="o-cross"></span>';
   const o = CAP_OBJ[t];
+  if (o && o.s) return `<span class="o-s">${o.s}</span>`;
   return o && o.e ? `<span class="o-e">${o.e}</span>` : '';
 }
 
@@ -1163,13 +1196,14 @@ const TYPES = {
 
 /* ================= 탭 / 주소창 ================= */
 const Tabs = {
-  list: [], ov: false,
+  list: [], ov: false, zz: false,
   reset() { this.list = [{ title: '새 탭', fav: ['#8a8f96', '·'], main: true }]; this.render(); },
   mainTab() { return this.list.find(t => t.main); },
   main(o) { let m = this.mainTab(); if (!m) { m = { main: true, fav: ['#8a8f96', '·'], title: '새 탭' }; this.list.unshift(m); } Object.assign(m, o); this.render(); },
   addAd(title) { this.list.push({ title, fav: ['#d32f2f', 'AD'], ad: true }); this.render(); },
   removeMain() { this.list = this.list.filter(t => !t.main); this.render(); },
   setOverload(v) { if (this.ov === v) return; this.ov = v; this.render(); },
+  setSleep(v) { if (this.zz === v) return; this.zz = v; this.render(); },
   render() {
     const box = $('#tabs'); box.innerHTML = '';
     const max = innerWidth < 520 ? 3 : innerWidth < 900 ? 5 : 8;
@@ -1178,7 +1212,7 @@ const Tabs = {
     const hidden = this.list.length - shown.length;
     shown.forEach((t, i) => {
       const active = t.main || (!m && i === shown.length - 1);
-      const el = h(`<div class="tab${active ? ' on' : ''}${t.ad ? ' ad' : ''}${t.loading ? ' spin' : ''}"><span class="fav" style="background:${t.fav[0]}">${esc(t.fav[1])}</span><span class="tt">${esc(t.title)}${t.main && this.ov ? ' (응답 없음)' : ''}</span><button class="tx" aria-label="탭 닫기">×</button></div>`);
+      const el = h(`<div class="tab${active ? ' on' : ''}${t.ad ? ' ad' : ''}${t.loading ? ' spin' : ''}"><span class="fav" style="background:${t.fav[0]}">${esc(t.fav[1])}</span><span class="tt">${esc(t.title)}${t.main && this.zz ? ' (절전 중)' : t.main && this.ov ? ' (응답 없음)' : ''}</span><button class="tx" aria-label="탭 닫기">×</button></div>`);
       t.el = el; box.appendChild(el);
       on(el, '.tx', () => {
         if (t.ad) { this.list = this.list.filter(x => x !== t); this.render(); }
@@ -1191,19 +1225,31 @@ const Tabs = {
 function setURL(host, path) { $('#url').innerHTML = host ? `https://<b>${esc(host)}</b>${esc(path || '/')}` : '<span style="color:#9aa0a6">검색어 또는 주소 입력</span>'; }
 function loadbar() { const l = $('#loadbar'); l.classList.remove('go'); void l.offsetWidth; l.classList.add('go'); }
 function setPage(html) { const pg = $('#page'); pg.innerHTML = html; pg.scrollTop = 0; }
+// 도감·업적 알림: 주소창 안에 하나씩 차례로 띄운다 (뒤에 대기 중인 게 있으면 짧게)
+const noticeQ = [];
+let noticeOn = false;
 function notice(label, text, cls) {
-  const n = h(`<div class="nt ${cls || ''}">${esc(label)}<b>${esc(text)}</b></div>`);
-  const box = $('#notice');
-  while (box.children.length >= 2) box.firstChild.remove();
+  noticeQ.push([label, text, cls]);
+  while (noticeQ.length > 6) noticeQ.shift();
+  if (!noticeOn) noticeNext();
+}
+function noticeNext() {
+  const box = $('#notice'), it = noticeQ.shift();
+  if (!it) { noticeOn = false; return; }
+  noticeOn = true;
+  box.innerHTML = '';
+  const n = h(`<div class="nt ${it[2] || ''}">${esc(it[0])}<b>${esc(it[1])}</b></div>`);
   box.appendChild(n);
-  setTimeout(() => n.remove(), 2600);
+  const out = () => { n.classList.add('out'); setTimeout(() => { n.remove(); noticeNext(); }, 180); };
+  setTimeout(() => { if (noticeQ.length) out(); else setTimeout(out, 1100); }, 1500);
 }
 
 /* ================= 게임 엔진 ================= */
 const G = {
   state: 'title', mode: 'normal', site: null, si: 0, t: 0, z: 10, tok: 0,
   popups: [], timers: [], gauge: 0, pat: 100, run: null, boss: null, bossDone: false,
-  nextSpawn: 0, spawnIdx: 0, rng: null, stageSeed: 0, overload: false, last: 0, _h: {},
+  nextSpawn: 0, spawnIdx: 0, slotIdx: 0, reactIdx: 0, rng: null, stageSeed: 0, overload: false, last: 0, _h: {},
+  paused: false, pz: {},
 
   newRun(mode) {
     Sfx.init();
@@ -1229,7 +1275,7 @@ const G = {
     this.clearAll();
     const s = this.site = SITES[i];
     this.si = i; this.state = 'loading'; this.t = 0; this.gauge = 0; this.boss = null; this.bossDone = false;
-    this.spawnIdx = 0; this.stageLost = 0; this.overload = false; this._h = {};
+    this.spawnIdx = 0; this.slotIdx = 0; this.reactIdx = 0; this.stageLost = 0; this.overload = false; this._h = {};
     this.stageSeed = this.mode === 'normal' ? (this.seedBase + i * 7919 + this.run.retries * 104729) >>> 0 : hash(this.date + ':' + i);
     this.rng = makeRng(this.stageSeed);
     this.pool = Object.assign({}, s.pool);
@@ -1255,7 +1301,7 @@ const G = {
 
   loop(now) {
     const dt = Math.min(100, now - (this.last || now)); this.last = now;
-    if (this.state === 'play' && !document.hidden) {
+    if (this.state === 'play' && !document.hidden && !this.paused) {
       this.t += dt;
       if (this.timers.length) {
         const due = this.timers.filter(x => x.at <= this.t);
@@ -1278,15 +1324,41 @@ const G = {
 
   after(ms, fn, p) { this.timers.push({ at: this.t + ms, fn, p }); },
 
+  /* 일시정지: 이유(user=직접, quit=나가기 확인창)가 하나라도 있으면 멈춘다 */
+  setPause(why, v) {
+    if (v && this.state !== 'play') return;
+    this.pz[why] = !!v;
+    this.paused = !!(this.pz.user || this.pz.quit);
+    this.pauseUI();
+  },
+  togglePause() {
+    if (this.state !== 'play') return;
+    Sfx.tick();
+    this.setPause('user', !this.pz.user);
+  },
+  pauseReset() { this.pz = {}; this.paused = false; this.pauseUI(); },
+  pauseUI() {
+    const app = $('#app'), sleep = !!this.pz.user;
+    app.classList.toggle('paused', this.paused);
+    app.classList.toggle('sleeping', sleep);
+    $('#pzBtn').innerHTML = sleep ? '<i>▶</i><span>이어서</span>' : '<i>❚❚</i><span>일시정지</span>';
+    $('#pzBtn').setAttribute('aria-label', sleep ? '이어서' : '일시정지');
+    Tabs.setSleep(sleep);
+    this.hud();
+  },
+
+  // 정해진 순번(slot)마다 팝업 내용이 정해진다. 건너뛴 순번도 번호를 소비하고,
+  // 플레이 때문에 끼어든 팝업(가짜 X가 띄우는 배너 등)은 별도 번호('r0'…)를 써서 뒤 배치를 밀지 않는다.
   spawnTick() {
     const sp = this.site.spawn;
-    this.nextSpawn = this.t + this.rng.range(sp.gap[0], sp.gap[1]) * this.speed * (this.boss ? 1.7 : 1);
+    this.nextSpawn += this.rng.range(sp.gap[0], sp.gap[1]) * this.speed * (this.boss ? 1.7 : 1);
     const cnt = this.rng.chance(sp.burst) ? 2 : 1;
     for (let k = 0; k < cnt; k++) {
       let type = this.pickType();
+      const key = this.slotIdx++;
       if (this.popups.length >= sp.cap + 2) continue;
       if (TYPES[type].single && this.popups.some(p => p.type === type)) type = 'banner';
-      this.spawn(type);
+      this.spawn(type, { key });
     }
   },
   pickType() {
@@ -1299,7 +1371,8 @@ const G = {
   spawn(type, opts) {
     const def = TYPES[type]; if (!def) return null;
     const idx = this.spawnIdx++;
-    const p = { id: idx, type, def, dead: false, rng: makeRng(hash(this.stageSeed + ':' + idx + ':' + type)) };
+    const key = opts && opts.key != null ? opts.key : 'r' + this.reactIdx++;
+    const p = { id: idx, type, def, dead: false, rng: makeRng(hash(this.stageSeed + ':' + key + ':' + type)) };
     p.el = document.createElement('div');
     p.el.className = 'pp';
     p.el.style.zIndex = def.boss ? 200 : ++this.z + 300;
@@ -1405,7 +1478,7 @@ const G = {
     set('p', Math.ceil(this.pat), v => { $('#patBar').style.width = v + '%'; $('#patBar').classList.toggle('low', v < 30); $('#patNum').textContent = v; });
     set('c', this.run ? this.run.closed : 0, v => { $('#closedNum').textContent = v; });
     set('s', this.site ? (this.si + 1) + '/' + SITES.length + ' ' + this.site.name : '', v => { $('#stStage').textContent = v; });
-    const msg = this.state !== 'play' ? '' : this.overload ? '응답 없음 · 열린 창이 너무 많습니다' : this.boss ? '쿠키 정책 확인 중…' : this.popups.length ? '' : '읽는 중…';
+    const msg = this.state !== 'play' ? '' : this.paused ? '일시정지됨' : this.overload ? '응답 없음 · 열린 창이 너무 많습니다' : this.boss ? '쿠키 정책 확인 중…' : this.popups.length ? '' : '읽는 중…';
     set('m', msg, v => { $('#stMsg').textContent = v || '완료'; });
     Tabs.setOverload(this.state === 'play' && this.overload);
   },
@@ -1452,16 +1525,22 @@ const G = {
     }
   },
   alert(o) {
+    // modal: 뒤를 어둡게 덮어 팝업을 못 누르게 한다 (어두운 곳을 누르면 알럿이 흔들림)
+    const dim = o.modal ? h(`<div class="al-dim" style="z-index:${60000 + (++this.z)}"></div>`) : null;
+    if (dim) $('#layer').appendChild(dim);
     const el = h(`<div class="pp pp-alert" style="z-index:${60000 + (++this.z)}"><div class="al-h">${esc(o.host)} 내용:</div><div class="al-m">${esc(o.msg)}</div>${o.sub ? `<div class="al-st">${esc(o.sub)}</div>` : ''}<div class="al-b">${o.cancel ? `<button class="c">${esc(o.cancel)}</button>` : ''}<button class="p ok">${esc(o.ok || '확인')}</button></div></div>`);
     $('#layer').appendChild(el);
-    on(el, '.ok', () => { el.remove(); o.fn && o.fn(); });
-    if (o.cancel) on(el, '.c', () => { el.remove(); o.cfn && o.cfn(); });
+    const done = () => { el.remove(); if (dim) dim.remove(); };
+    on(el, '.ok', () => { done(); o.fn && o.fn(); });
+    if (o.cancel) on(el, '.c', () => { done(); o.cfn && o.cfn(); });
+    if (dim) on(dim, null, () => this.bump({ el }));
     return el;
   },
   clearAll() {
     this.popups.forEach(p => { p.dead = true; });
     this.popups = []; this.timers = []; this.boss = null;
     $('#layer').innerHTML = ''; $('#toasts').innerHTML = '';
+    this.pauseReset();
   },
 
   stageClear() {
@@ -1602,20 +1681,23 @@ Object.assign(G, {
     if (this.state === 'title') return;
     if (this.state !== 'play') { this.toTitle(); return; }
     if ($('.pp-alert.quit')) return;
-    const a = this.alert({ host: this.site.host, msg: '이 페이지에서 나가시겠습니까?\n읽던 한 줄은 저장되지 않습니다.', ok: '나가기', cancel: '취소', fn: () => this.over('self') });
+    const a = this.alert({ host: this.site.host, msg: '이 페이지에서 나가시겠습니까?\n읽던 한 줄은 저장되지 않습니다.', ok: '나가기', cancel: '취소', modal: true,
+      fn: () => this.over('self'), cfn: () => this.setPause('quit', false) });
     a.classList.add('quit');
+    this.setPause('quit', true);
   },
   toTitle() { this.tok++; this.state = 'title'; this.clearAll(); Screens.title(); },
 
   over(reason) {
     if (this.state !== 'play') return;
     this.state = 'over';
+    this.pauseReset();
     const tok = ++this.tok;
     Sfx.over();
     this.saveDaily(true); Store.save();
     this.popups.forEach(p => { p.el.style.pointerEvents = 'none'; });
     const m = Tabs.mainTab();
-    if (m && m.el) m.el.classList.add('closing');
+    if (m && m.el) { void m.el.offsetWidth; m.el.classList.add('closing'); }
     $('#app').classList.remove('ingame');
     setTimeout(() => {
       if (tok !== this.tok) return;
@@ -1804,11 +1886,30 @@ function init() {
   const sndLabel = () => { sb.textContent = Sfx.on ? '소리 켬' : '소리 끔'; };
   sndLabel();
   on(sb, null, () => { Store.d.snd = !Sfx.on; Store.save(); sndLabel(); if (Sfx.on) { Sfx.init(); Sfx.pop(); } });
-  on($('#newtab'), null, () => { if (G.state === 'play') G.adTab('(광고) 새 탭 대신 광고'); });
+  on($('#newtab'), null, () => { if (G.state === 'play' && !G.paused) G.adTab('(광고) 새 탭 대신 광고'); });
   on($('#reload'), null, () => loadbar());
+  // 일시정지: 상태 표시줄 버튼, 절전 화면 아무 곳, 키보드 P / Esc
+  on($('#pzBtn'), null, () => G.togglePause());
+  on($('#sleep'), null, () => { if (G.pz.user) G.togglePause(); });
+  addEventListener('keydown', e => {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || G.state !== 'play') return;
+    if (e.key !== 'Escape' && e.code !== 'KeyP') return;
+    const q = $('.pp-alert.quit');
+    if (q) { if (e.key === 'Escape') q.querySelector('.c').click(); return; }
+    e.preventDefault();
+    G.togglePause();
+  });
+  // 멈춘 동안에는 팝업층 클릭을 막는다 (키보드로 누르는 것까지). 알럿과 그 뒤 어두운 막은 예외
+  ['#layer', '#toasts'].forEach(s => $(s).addEventListener('click', e => {
+    if (G.paused && !e.target.closest('.pp-alert,.al-dim')) { e.stopPropagation(); e.preventDefault(); }
+  }, true));
   document.addEventListener('pointerdown', () => Sfx.init(), { passive: true });
   addEventListener('resize', () => { Tabs.render(); G.reclamp(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) Store.save(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    Store.save();
+    if (G.state === 'play') G.setPause('user', true); // 다른 탭에 다녀오면 절전 화면부터
+  });
   addEventListener('pagehide', () => Store.save());
   Screens.title();
   requestAnimationFrame(t => G.loop(t));
