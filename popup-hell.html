@@ -425,7 +425,7 @@ ul{list-style:none}
 .pt-svc{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:16px 0 4px;font-size:12px;color:#555}
 .pt-svc span{display:flex;flex-direction:column;align-items:center;gap:4px}
 .pt-svc .ic{width:22px;height:22px;color:#666}
-.pt-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:600px;margin:16px auto 20px}
+.pt-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:600px;margin:16px auto 20px}
 .pt-menu button{border:1px solid #ddd;background:#fafafa;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#333}
 .pt-menu button:active{background:#eee}
 .pt-menu button:first-child{border-color:#a8201a;background:#fff6f5;color:#a8201a;font-weight:700}
@@ -851,6 +851,45 @@ ul{list-style:none}
 .th-cont{background:#333!important}.th-cont i{left:17px;top:10px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
 .th-premium{background:#fff!important}.th-premium i{left:6px;right:6px;top:13px;height:9px;background:#c62828}
 
+/* 랭킹 */
+input{font:inherit;user-select:text;-webkit-user-select:text}
+.ic-rank{background:linear-gradient(#bbb,#bbb) 2px 14px/8px 14px no-repeat,linear-gradient(#a8201a,#a8201a) 11px 5px/8px 23px no-repeat,linear-gradient(#888,#888) 20px 18px/8px 10px no-repeat}
+.rk-box{background:#fff;border:1px solid #dadce0;margin:0 0 16px;padding:12px}
+.end .rk-box{margin-top:16px}
+.rk-sc span{display:block;font-size:12px;color:#5f6368}
+.rk-sc b{display:block;font-size:28px;color:#202124;font-variant-numeric:tabular-nums;line-height:1.3}
+.rk-sc small{font-size:12px;color:#80868b;line-height:1.5}
+.rk-loc{font-size:12px;color:#5f6368;margin:8px 0;padding-top:8px;border-top:1px solid #eee}
+.rk-loc b{color:#a8201a}
+.rk-on{font-size:12px;color:#5f6368;line-height:1.6}
+.rk-f{display:flex;gap:6px}
+.rk-f input{flex:1;min-width:0;height:34px;border:1px solid #b8b8b8;padding:0 9px;font-size:15px;color:#222;border-radius:0;background:#fff}
+.rk-f input:disabled{background:#f3f3f3;color:#777}
+.rk-f .btn{white-space:nowrap;padding:6px 10px}
+.rk-m{font-size:12px;color:#5f6368;margin-top:6px;line-height:1.9}
+.rk-m.er{color:#c62828}
+.rk-m b{color:#a8201a}
+.rk-m .btn{min-height:26px;padding:2px 10px;font-size:12px;margin-left:8px}
+.rk-tabs{display:flex;border-bottom:2px solid #333;margin:12px 0 0;font-size:13px;overflow:hidden}
+.rk-tabs span{padding:9px 14px;color:#777;cursor:pointer;white-space:nowrap}
+.rk-tabs span.on{background:#333;color:#fff}
+.rkt{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.rkt th{background:#f7f7f7;color:#555;font-weight:400;font-size:12px;padding:8px 6px;border-bottom:1px solid #ddd;text-align:left}
+.rkt td{padding:8px 6px;border-bottom:1px solid #eee;color:#333;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkt td:first-child,.rkt th:first-child{width:46px;text-align:center}
+.rkt td:nth-child(3),.rkt th:nth-child(3){width:70px}
+.rkt td b{color:#888}
+.rkt tr.t1 td b{color:#c9a227;font-size:15px}
+.rkt tr.t2 td b{color:#7f8b97;font-size:15px}
+.rkt tr.t3 td b{color:#b07a4a;font-size:15px}
+.rkt tr.me td{background:#fff6f5}
+.rkt td em{font-style:normal;color:#a8201a;font-size:11px}
+.rk-empty{padding:26px 6px;font-size:13px;color:#888;text-align:center;line-height:1.7}
+.rk-tot{font-size:11px;color:#999;text-align:right;padding:6px 2px}
+.rk-note{font-size:11px;color:#999;margin-top:10px;line-height:1.6}
+#ptTop .rank li em{color:#555}
+@media (max-width:520px){.rkt .m{display:none}.rk-tabs span{padding:9px 10px;font-size:12px}.rkt td:nth-child(4),.rkt th:nth-child(4){width:88px}}
+
 /* ---------- 반응형 ---------- */
 @media (max-width:760px){
  .side{display:none}
@@ -873,7 +912,7 @@ ul{list-style:none}
 @media (max-width:520px){
  .nb.hs{display:none}
  .st-stage{max-width:62px;overflow:hidden;text-overflow:ellipsis}
- .pt-menu{grid-template-columns:repeat(2,1fr)}
+ .pt-menu{grid-template-columns:repeat(3,1fr)}
  .pt-logo b{font-size:32px}
  .body p{font-size:14px}
  .body p.target{font-size:15px}
@@ -955,8 +994,10 @@ const Store = (() => {
   const KEY = 'popup-jiok.v1';
   let ok = true, d = {};
   try { const s = localStorage.getItem(KEY); if (s) d = JSON.parse(s) || {}; } catch (e) { ok = false; d = {}; }
-  const def = { dex: {}, ach: {}, st: {}, daily: {}, snd: true };
+  const def = { dex: {}, ach: {}, st: {}, daily: {}, snd: true, rank: [], nick: '', cid: '' };
   for (const k in def) if (d[k] === undefined || d[k] === null || typeof d[k] !== typeof def[k]) d[k] = def[k];
+  if (!Array.isArray(d.rank)) d.rank = [];
+  if (!/^[a-z0-9]{8,32}$/.test(d.cid)) d.cid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
   ['miss', 'closed', 'no', 'block', 'cap', 'skip', 'acc', 'pay', 'runs', 'best', 'cleared', 'boss', 'tabsMax', 'ads', 'clean', 'comboMax', 'survey', 'noblock', 'fast', 'ends'].forEach(k => { if (typeof d.st[k] !== 'number') d.st[k] = 0; });
   return {
     d,
@@ -1953,7 +1994,7 @@ const G = {
       this.mod = r.pick(MODS);
       this.dsite = r.pick(DSITE.a) + r.pick(DSITE.b) + r.pick(DSITE.c);
     }
-    this.run = { closed: 0, miss: 0, adTabs: 0, subIdx: 0, cleared: 0, retries: 0, tabList: [], comboMax: 0, time: 0 };
+    this.run = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), closed: 0, miss: 0, adTabs: 0, subIdx: 0, cleared: 0, retries: 0, tabList: [], comboMax: 0, time: 0 };
     this.pat = 100;
     Store.d.st.runs++;
     if (mode === 'daily') this.saveDaily(false);
@@ -2432,6 +2473,7 @@ Object.assign(G, {
     this.state = 'over';
     this.pauseReset();
     this.run.time += this.t;
+    this.lastRun = this.runEnd();
     document.title = '탭이 닫혔습니다 - 팝업 지옥';
     const tok = ++this.tok;
     Sfx.over();
@@ -2455,6 +2497,7 @@ Object.assign(G, {
 <h2>탭이 닫혔습니다</h2>
 <p>${reason === 'self' ? '직접 닫은 탭' : '인내심이 바닥나 닫힌 탭'}: ${esc(s.tab)}</p>
 <table><tr><td>도달한 사이트</td><td>${this.si + 1}/${SITES.length} ${esc(s.name)}</td></tr><tr><td>읽은 분량</td><td>${Math.floor(this.gauge)}%</td></tr><tr><td>버틴 시간</td><td>${fmtT(r.time)}</td></tr><tr><td>닫은 창</td><td>${r.closed}개</td></tr><tr><td>헛손질</td><td>${r.miss}회</td></tr><tr><td>최고 연속 닫기</td><td>${r.comboMax}회</td></tr></table>
+${this.rankBox()}
 <div class="hist"><h3>이번 방문 중 열린 탭 <small>${r.adTabs}개</small></h3>${r.tabList.length ? `<ul>${r.tabList.slice(-8).reverse().map(t => `<li><span class="fav" style="background:#d32f2f">AD</span>${esc(t)}</li>`).join('')}</ul>${r.tabList.length > 8 ? `<p class="more">외 ${r.tabList.length - 8}개</p>` : ''}` : '<p class="more">광고 탭이 하나도 열리지 않았습니다. 드문 일입니다.</p>'}</div>
 <div class="bt">${daily ? '<button class="btn pri" disabled>닫은 탭 다시 열기</button>' : '<button class="btn pri" id="reopen">닫은 탭 다시 열기</button>'}<button class="btn" id="home">처음 화면</button></div>
 ${daily ? '<p style="margin:10px 0 0">오늘의 사이트는 하루에 한 번만 열립니다.</p>' : ''}
@@ -2463,6 +2506,7 @@ ${this.shareHTML()}
     if (!daily) on($('#reopen'), null, () => { this.run.retries++; this.pat = 100; Tabs.ov = false; this.loadStage(this.si); });
     on($('#home'), null, () => this.toTitle());
     this.bindShare();
+    this.bindRank();
   },
   metaOpen(key, fx, fy) {
     if (this.state !== 'over' && this.state !== 'ending') return;
@@ -2507,6 +2551,7 @@ ${this.shareHTML()}
     this.clearAll();
     Sfx.end();
     Store.d.st.ends++; this.checkAch(); Store.save();
+    this.lastRun = this.runEnd();
     document.title = '읽기 완료 - 팝업 지옥';
     $('#app').classList.remove('ingame');
     Tabs.main({ title: '읽기 완료 - 팝업지옥', fav: ['#a8201a', '×'], loading: false });
@@ -2523,6 +2568,7 @@ ${this.shareHTML()}
 <div class="cert-date">${+yy}년 ${+mm}월 ${+dd}일</div>
 <div class="cert-sign">팝업지옥 운영위원회 위원장<span class="seal">팝업<br>지옥</span></div>
 </div></div>
+${this.rankBox()}
 <h4 class="end-h">읽은 줄</h4>
 <ol>${SITES.map(s => `<li>${esc(s.target)}<br><small>${esc(s.name)} · ${esc(s.host)}</small></li>`).join('')}</ol>
 ${this.shareHTML()}
@@ -2530,7 +2576,48 @@ ${this.shareHTML()}
 <p class="q">이 게임은 쿠키를 사용하지 않습니다. localStorage는 씁니다.</p></div>`);
     on($('#home'), null, () => this.toTitle());
     this.bindShare();
+    this.bindRank();
     setTimeout(() => { if (tok === this.tok) this.metaOpen('premium', .3, .15); }, 2600);
+  },
+
+  // 판이 끝날 때(게임오버·엔딩) 기록을 만들어 이 브라우저 순위에 남긴다
+  runEnd() {
+    const r = this.run, n = SITES.length;
+    const e = { id: r.id, stage: r.cleared, gauge: r.cleared >= n ? 100 : Math.floor(this.gauge), pat: Math.ceil(this.pat), time: Math.max(1, Math.round(r.time / 1000)), miss: r.miss, closed: r.closed, combo: r.comboMax, retry: r.retries, mode: this.mode, date: this.date, at: Date.now() };
+    e.score = Rank.score(e);
+    return { e, pos: Rank.keep(e) };
+  },
+  rankBox() {
+    const { e, pos } = this.lastRun;
+    return `<div class="rk-box"><div class="rk-sc"><span>이번 판 점수</span><b>${e.score.toLocaleString()}</b><small>읽은 분량 ${Rank.prog(e)} · ${fmtT(e.time * 1000)} · 헛손질 ${e.miss}회${e.retry ? ` · 다시 열기 ${e.retry}회` : ''}</small></div><div class="rk-loc">${pos ? `이 브라우저 기록 중 <b>${pos}위</b>` : '이 브라우저 기록 20위 밖'}</div><div class="rk-on" id="rkOn">온라인 순위표 확인 중…</div></div>`;
+  },
+  bindRank() {
+    const box = $('#rkOn'); if (!box || !this.lastRun) return;
+    const { e } = this.lastRun, tok = this.tok;
+    if (e.mode === 'practice') { box.textContent = '연습 기록은 온라인 순위에 오르지 않습니다.'; return; }
+    Rank.check().then(ok => {
+      if (tok !== this.tok || !box.isConnected) return;
+      if (!ok) { box.textContent = Rank.offMsg(); return; }
+      const label = e.mode === 'daily' ? '오늘의 최악의 사이트 순위' : '전체 순위';
+      box.innerHTML = `<div class="rk-f"><input id="rkName" maxlength="10" placeholder="닉네임 (10자까지)" value="${esc(Store.d.nick)}" autocomplete="off" enterkeyhint="done"><button class="btn pri" id="rkGo">${label}에 등록</button></div><p class="rk-m" id="rkMsg"></p>`;
+      const inp = $('#rkName'), go = $('#rkGo'), msg = $('#rkMsg');
+      inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); go.click(); } });
+      const fail = t => { if (!msg.isConnected) return; go.disabled = false; msg.className = 'rk-m er'; msg.textContent = t; };
+      on(go, null, () => {
+        if (go.disabled) return;
+        const name = inp.value.trim().replace(/\s+/g, ' ');
+        if (!NICK_RE.test(name)) return fail('닉네임은 한글·영문·숫자로 10자까지 쓸 수 있습니다.');
+        go.disabled = true; msg.className = 'rk-m'; msg.textContent = '등록하는 중…';
+        Store.d.nick = name; Store.save();
+        Rank.send(e, name).then(j => {
+          if (!msg.isConnected) return;
+          if (!j.ok) return fail(RANK_ERR[j.error] || RANK_ERR.server);
+          go.textContent = '등록 완료'; inp.disabled = true;
+          msg.innerHTML = (j.rank ? `${label} <b>${j.rank}위</b> (${j.total}명 중)` : `등록했지만 순위표 ${j.total}명 안에 들지 못했습니다.`) + '<button class="btn" id="rkSee">순위 보기</button>';
+          on($('#rkSee'), null, () => Screens.rank(e.mode === 'daily' ? 'daily' : 'all'));
+        }, () => fail('연결이 끊겼습니다. 잠시 뒤 다시 시도하십시오.'));
+      });
+    });
   },
 
   shareText(rec) {
@@ -2557,7 +2644,63 @@ ${this.shareHTML()}
   }
 });
 
-/* ================= 화면: 포털(타이틀) · 도감 · 업적 ================= */
+/* ================= 랭킹 =================
+   점수 = 읽은 분량×1000 (사이트 하나가 1,000점, 끝난 사이트는 게이지만큼)
+          + 다 읽으면 남은 인내심×10 + 빨리 읽을수록 최대 900점 − 닫은 탭 다시 열기 1회마다 300점.
+   서버(api/rank.js)도 같은 식으로 다시 계산한다 (사이트 수를 바꾸면 서버의 STAGES도 바꾼다).
+   내 기록은 이 브라우저에 늘 남고, 온라인 순위표는 사이트 주소(http/https)에 /api/rank가 있을 때만 쓴다. */
+const NICK_RE = /^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ _.\-]{1,10}$/;
+const MODE_KO = { normal: '일반', daily: '오늘', practice: '연습' };
+const RANK_ERR = {
+  name: '쓸 수 없는 닉네임입니다.', already: '오늘의 사이트 순위는 하루에 한 번만 등록할 수 있습니다.',
+  slow: '조금 전에 등록하셨습니다. 잠시 뒤 다시 시도하십시오.', date: '날짜가 지난 기록은 등록할 수 없습니다.',
+  bad: '기록을 확인할 수 없어 등록하지 않았습니다.', not_configured: '온라인 순위표가 아직 열리지 않았습니다.',
+  server: '등록하지 못했습니다. 잠시 뒤 다시 시도하십시오.'
+};
+const Rank = {
+  URL: '/api/rank', ok: null, _chk: null,
+  score(e) {
+    const n = SITES.length, done = e.stage >= n;
+    let s = Math.round((done ? n : e.stage + Math.min(99, Math.floor(e.gauge)) / 100) * 1000);
+    if (done) s += e.pat * 10 + Math.max(0, 900 - e.time);
+    return Math.max(0, s - (e.retry || 0) * 300);
+  },
+  prog(e) { return e.stage >= SITES.length ? `${SITES.length}/${SITES.length}` : `${e.stage}/${SITES.length} + ${Math.floor(e.gauge)}%`; },
+  // 이 브라우저 기록: 같은 판(id)은 점수가 오를 때만 바꾸고, 상위 20개만 남긴다
+  keep(e) {
+    const L = Store.d.rank, i = L.findIndex(x => x.id === e.id);
+    if (i >= 0) { if (L[i].score > e.score) return i + 1; L.splice(i, 1); }
+    L.push(e);
+    L.sort((a, b) => b.score - a.score || a.at - b.at);
+    if (L.length > 20) L.length = 20;
+    Store.save();
+    return L.indexOf(e) + 1;
+  },
+  offMsg() { return /^https?:$/.test(location.protocol) ? '온라인 순위표가 아직 열리지 않았습니다.' : '온라인 순위표는 사이트 주소로 접속했을 때 열립니다. 이 파일로는 내 기록만 남습니다.'; },
+  // 온라인 순위표가 있는지 한 번만 확인한다
+  check() {
+    if (this._chk) return this._chk;
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) { this.ok = false; return (this._chk = Promise.resolve(false)); }
+    return (this._chk = this.req('GET', '?board=all&limit=1').then(j => (this.ok = !!(j && j.ok)), () => (this.ok = false)));
+  },
+  async req(method, q, body) {
+    const ac = window.AbortController ? new AbortController() : null;
+    const t = setTimeout(() => { if (ac) ac.abort(); }, 7000);
+    try {
+      const r = await fetch(this.URL + (q || ''), { method, cache: 'no-store', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, signal: ac ? ac.signal : undefined });
+      let j = null;
+      try { j = await r.json(); } catch (err) { }
+      if (!j) throw new Error('rank ' + r.status);
+      return j;
+    } finally { clearTimeout(t); }
+  },
+  list(board, date) { return this.req('GET', `?board=${board}&limit=50&cid=${Store.d.cid}${board === 'daily' ? '&date=' + date : ''}`); },
+  send(e, name) {
+    return this.req('POST', '', { board: e.mode === 'daily' ? 'daily' : 'all', date: e.date, name, cid: Store.d.cid, stage: e.stage, gauge: e.gauge, pat: e.pat, time: e.time, miss: e.miss, closed: e.closed, combo: e.combo, retry: e.retry || 0 });
+  }
+};
+
+/* ================= 화면: 포털(타이틀) · 도감 · 업적 · 랭킹 ================= */
 function dailyInfo(date) {
   const r = makeRng(hash('popup-jiok:' + date));
   const mod = r.pick(MODS);
@@ -2594,6 +2737,7 @@ const Screens = {
 <button id="mDaily"><span class="pt-ic ic-cal"></span>오늘의 최악의 사이트</button>
 <button id="mDex"><span class="pt-ic ic-book"></span>팝업 도감 ${dexN}/${DEX.length}</button>
 <button id="mAch"><span class="pt-ic ic-cup"></span>업적 ${achN}/${ACHS.length}</button>
+<button id="mRank"><span class="pt-ic ic-rank"></span>랭킹</button>
 </div>
 <div class="pt-grid"><div class="pt-l">
 <div class="box pt-news"><div class="tb"><span class="on">뉴스</span><span>연예</span><span>스포츠</span><span>경제</span></div><ul>${PT_NEWS.map(n => `<li><small>${esc(n[0])}</small>${esc(n[1])}</li>`).join('')}</ul></div>
@@ -2610,6 +2754,7 @@ const Screens = {
 <tr><td>받은 독서 증서</td><td>${st.ends}장</td></tr>
 </table></div>
 <div class="daily">${daily}</div>
+<div class="box" id="ptTop" hidden><h4>오늘의 최악의 사이트 순위</h4><ul class="rank"></ul></div>
 ${Store.ok ? '' : '<p style="font-size:11px;color:#999">저장소를 쓸 수 없는 환경이라 기록은 이 창을 닫으면 사라집니다.</p>'}
 </div></div></div>
 <div class="ft"><div class="fl"><span>회사소개</span><span>이용약관</span><span><b>개인정보처리방침</b></span><span>고객센터</span></div>© 팝업지옥 · 이 사이트는 쿠키를 사용하지 않습니다. 대신 팝업을 사용합니다.</div>
@@ -2627,6 +2772,16 @@ ${Store.ok ? '' : '<p style="font-size:11px;color:#999">저장소를 쓸 수 없
     };
     roll();
     const iv = setInterval(() => { if (!roll()) clearInterval(iv); }, 2600);
+    // 온라인 순위표가 있으면 오늘 순위 상위 5명을 보여 준다
+    Rank.check().then(ok => {
+      if (!ok || G.tok !== tok) return;
+      Rank.list('daily', date).then(j => {
+        const b = $('#ptTop');
+        if (G.tok !== tok || !b || !j.ok || !j.list.length) return;
+        b.querySelector('ul').innerHTML = j.list.slice(0, 5).map((r, i) => `<li><b>${i + 1}</b><span>${esc(r.name)}</span><em>${Number(r.score).toLocaleString()}점</em></li>`).join('');
+        b.hidden = false;
+      }, () => { });
+    });
     on($('#ptLogin'), null, () => G.alert({ host: 'www.popup-jiok.kr', msg: '로그인 창은 팝업으로 열립니다.\n팝업 차단을 해제하시면 로그인 창 대신 광고가 열립니다.', ok: '확인' }));
     on($('#srch'), null, () => G.newRun('normal'));
     on($('#mNew'), null, () => G.newRun('normal'));
@@ -2637,6 +2792,7 @@ ${Store.ok ? '' : '<p style="font-size:11px;color:#999">저장소를 쓸 수 없
     });
     on($('#mDex'), null, () => this.dex());
     on($('#mAch'), null, () => this.ach());
+    on($('#mRank'), null, () => this.rank());
     const pr = $('#mPractice'); if (pr) on(pr, null, () => G.newRun('practice'));
     G.bindShare();
   },
@@ -2650,6 +2806,36 @@ ${Store.ok ? '' : '<p style="font-size:11px;color:#999">저장소를 쓸 수 없
         : `<div class="dx unk"><span class="no">${no}</span><span class="th"></span><div class="tx2"><b>???</b><p>아직 만나지 않은 팝업</p></div></div>`;
     }).join('')}<div class="back"><button class="btn" id="back">← 뒤로</button></div></div>`);
     on($('#back'), null, () => this.title());
+  },
+  rank(tab) {
+    this.menuTab('랭킹 - 팝업지옥', '/ranking'); loadbar();
+    document.title = '랭킹 - 팝업 지옥';
+    const date = todayKST(), tok = G.tok;
+    setPage(`<div class="s-page"><h2>랭킹 <small>${date} 기준</small></h2><div class="rk-tabs"><span data-t="daily">오늘의 최악의 사이트</span><span data-t="all">전체</span><span data-t="mine">내 기록</span></div><div id="rkList" class="rk-list"></div><p class="rk-note">점수 = 읽은 분량(사이트 하나에 1,000점) + 다 읽으면 남은 인내심×10 + 빨리 읽을수록 최대 900점 − 닫은 탭 다시 열기 1회에 300점</p><div class="back"><button class="btn" id="back">← 뒤로</button></div></div>`);
+    const box = $('#rkList');
+    const head = c2 => `<tr><th>순위</th><th>${c2}</th><th>점수</th><th>읽은 분량</th><th class="m">시간</th><th class="m">헛손질</th></tr>`;
+    const row = (r, i, nm) => `<tr class="${r.mine ? 'me' : ''}${i < 3 ? ' t' + (i + 1) : ''}"><td><b>${i + 1}</b></td><td>${esc(nm || r.name)}${r.mine ? '<em> 나</em>' : ''}</td><td>${Number(r.score).toLocaleString()}</td><td>${Rank.prog(r)}</td><td class="m">${fmtT(r.time * 1000)}</td><td class="m">${r.miss}</td></tr>`;
+    const show = t => {
+      $$('.rk-tabs span').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+      if (t === 'mine') {
+        const L = Store.d.rank;
+        box.innerHTML = L.length ? `<table class="rkt">${head('날짜 · 방식')}${L.map((r, i) => row(r, i, (r.date || '').slice(5).replace('-', '.') + ' · ' + (MODE_KO[r.mode] || ''))).join('')}</table>` : '<p class="rk-empty">아직 기록이 없습니다. 한 줄이라도 읽고 오십시오.</p>';
+        return;
+      }
+      box.innerHTML = '<p class="rk-empty">불러오는 중…</p>';
+      Rank.check().then(ok => {
+        if (G.tok !== tok) return;
+        if (!ok) { box.innerHTML = `<p class="rk-empty">${Rank.offMsg()}</p>`; return; }
+        Rank.list(t, date).then(j => {
+          if (G.tok !== tok || !box.isConnected || !$('.rk-tabs span.on') || $('.rk-tabs span.on').dataset.t !== t) return;
+          if (!j.ok) { box.innerHTML = `<p class="rk-empty">${RANK_ERR[j.error] || '순위표를 불러오지 못했습니다.'}</p>`; return; }
+          box.innerHTML = j.list.length ? `<table class="rkt">${head('닉네임')}${j.list.map((r, i) => row(r, i)).join('')}</table><p class="rk-tot">${j.total.toLocaleString()}명 중 상위 ${j.list.length}명</p>` : `<p class="rk-empty">${t === 'daily' ? '오늘은 아직 아무도 등록하지 않았습니다.' : '아직 등록된 기록이 없습니다.'}</p>`;
+        }, () => { if (G.tok === tok && box.isConnected) box.innerHTML = '<p class="rk-empty">연결이 끊겼습니다.</p>'; });
+      });
+    };
+    $$('.rk-tabs span').forEach(x => on(x, null, () => { Sfx.click(); show(x.dataset.t); }));
+    on($('#back'), null, () => this.title());
+    show(tab || 'daily');
   },
   ach() {
     this.menuTab('업적 - 팝업지옥', '/achievements'); loadbar();
